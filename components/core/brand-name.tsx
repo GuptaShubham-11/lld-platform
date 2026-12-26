@@ -20,7 +20,7 @@ const BrandName = React.forwardRef<HTMLAnchorElement, BrandNameProps>(
         href={href}
         ref={ref}
         className={cn(
-          'inline-flex items-center font-space-heading font-bold leading-none',
+          'inline-flex items-center font-space-heading font-semibold leading-none',
           'text-base',
           className
         )}
@@ -32,13 +32,13 @@ const BrandName = React.forwardRef<HTMLAnchorElement, BrandNameProps>(
           <HugeiconsIcon
             icon={OrangeIcon}
             size={iconSize}
-            strokeWidth={2.5}
+            strokeWidth={2.75}
             className="text-primary"
           />
           <HugeiconsIcon
             icon={OrangeIcon}
             size={iconSize}
-            strokeWidth={2.5}
+            strokeWidth={2.75}
             className="text-primary"
           />
         </span>

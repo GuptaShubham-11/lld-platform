@@ -1,0 +1,263 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 280" fill="none" role="img" aria-labelledby="hero-diagram-title hero-diagram-desc">
+  <title id="hero-diagram-title">Compact AI orchestration system design diagram</title>
+  <desc id="hero-diagram-desc">Compact rough-style AI orchestration architecture with client, guardrails, AI router, semantic cache, vector DB, primary LLM, tool runner, retry queue, fallback LLM, and an AI question prompt with a Show output button.</desc>
+
+  <style>
+    :root {
+      --fg: #171717;
+      --muted: #737373;
+      --primary: #0f766e;
+      --primary-fg: #fafafa;
+      --accent: #fee685;
+      --border: #d4d4d4;
+    }
+    .label {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      fill: var(--fg);
+      letter-spacing: -0.01em;
+    }
+    .sublabel {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 8.5px;
+      font-weight: 400;
+      fill: var(--muted);
+    }
+    .callout-text {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 8.5px;
+      font-weight: 600;
+      fill: var(--fg);
+    }
+    .btn-text {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 8px;
+      font-weight: 600;
+      fill: var(--primary-fg);
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 7.5px;
+      font-weight: 500;
+      fill: var(--muted);
+    }
+    .mono-primary {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 8px;
+      font-weight: 700;
+      fill: var(--primary);
+    }
+  </style>
+
+  <!-- Corner registration marks -->
+  <g stroke="var(--border)" stroke-width="0.9" stroke-linecap="round" opacity="0.6">
+    <path d="M 8 10 L 14 10 M 11 7 L 11 13" />
+    <path d="M 526 10 L 532 10 M 529 7 L 529 13" />
+    <path d="M 8 270 L 14 270 M 11 267 L 11 273" />
+    <path d="M 526 270 L 532 270 M 529 267 L 529 273" />
+  </g>
+
+  <!-- Connectors -->
+  <!-- Client -> AI router -->
+  <g>
+    <path d="M 92 157 C 106 156, 118 158, 129 157" stroke="var(--fg)" stroke-width="1.4" stroke-linecap="round" />
+    <path d="M 123 154 L 130 157 L 123 160" stroke="var(--fg)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="111" y="149" text-anchor="middle" class="mono">HTTPS</text>
+  </g>
+
+  <!-- AI router <-> Guardrails -->
+  <g>
+    <path d="M 178 134 C 177 126, 179 119, 178 112" stroke="var(--fg)" stroke-width="1.25" stroke-linecap="round" />
+    <path d="M 175 117 L 178 111 L 181 117" stroke="var(--fg)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- AI router -> Semantic cache -->
+  <g>
+    <path d="M 178 180 C 177 189, 179 197, 178 205" stroke="var(--fg)" stroke-width="1.25" stroke-linecap="round" />
+    <path d="M 175 200 L 178 206 L 181 200" stroke="var(--fg)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="195" y="196" text-anchor="middle" class="mono">8 ms</text>
+  </g>
+
+  <!-- AI router -> Vector DB -->
+  <g>
+    <path d="M 226 144 C 244 126, 254 102, 267 90" stroke="var(--muted)" stroke-width="1.25" stroke-dasharray="3 3" stroke-linecap="round" />
+    <path d="M 262 89 L 268 89 L 265 95" stroke="var(--muted)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="242" y="109" text-anchor="middle" class="mono">RAG</text>
+  </g>
+
+  <!-- AI router -> Primary LLM -->
+  <g>
+    <path d="M 226 155 C 240 154, 254 156, 267 155" stroke="var(--fg)" stroke-width="1.4" stroke-linecap="round" />
+    <path d="M 262 152 L 268 155 L 262 158" stroke="var(--fg)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="247" y="148" text-anchor="middle" class="mono">Stream</text>
+  </g>
+
+  <!-- AI router -> Retry queue -->
+  <g>
+    <path d="M 226 168 C 244 186, 254 210, 267 224" stroke="var(--primary)" stroke-width="1.4" stroke-dasharray="3.5 3" stroke-linecap="round" />
+    <path d="M 262 224 L 268 225 L 266 219" stroke="var(--primary)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="241" y="211" text-anchor="middle" class="mono-primary">Timeout</text>
+  </g>
+
+  <!-- Primary LLM -> Tool runner -->
+  <g>
+    <path d="M 368 155 C 384 154, 398 156, 411 155" stroke="var(--fg)" stroke-width="1.4" stroke-linecap="round" />
+    <path d="M 406 152 L 412 155 L 406 158" stroke="var(--fg)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- Retry queue -> Fallback LLM -->
+  <g>
+    <path d="M 368 227 C 384 226, 398 228, 411 227" stroke="var(--primary)" stroke-width="1.4" stroke-dasharray="3.5 3" stroke-linecap="round" />
+    <path d="M 406 224 L 412 227 L 406 230" stroke="var(--primary)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- Compact AI question chip with Show output button -->
+  <g>
+    <!-- Pointer down to AI router -->
+    <path d="M 102 47 C 104 82, 108 112, 138 134" stroke="var(--primary)" stroke-width="1.2" stroke-dasharray="3 3" stroke-linecap="round" />
+    <path d="M 133 134 L 139 135 L 136 129" stroke="var(--primary)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Rough pill container -->
+    <path
+      d="M 22 16 C 96 14, 184 14, 252 16 C 257 16, 259 18, 259 23 L 258 40 C 258 44, 256 47, 251 47 C 183 48, 96 48, 22 47 C 17 47, 15 44, 15 40 L 16 23 C 16 18, 18 16, 22 16 Z"
+      fill="var(--accent)"
+      fill-opacity="0.52"
+      stroke="var(--primary)"
+      stroke-width="1.25"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <circle cx="26" cy="31.5" r="2.2" fill="var(--primary)" />
+    <text x="33" y="34" class="mono-primary">AI</text>
+    <text x="49" y="34" class="callout-text">What if Primary LLM times out?</text>
+
+    <!-- Answer button (does not reveal output) -->
+    <path
+      d="M 206 21 C 219 20, 236 20, 248 21 C 251 21, 253 23, 253 26 L 252 37 C 252 40, 250 42, 247 42 C 235 43, 219 43, 206 42 C 203 42, 201 40, 201 37 L 202 26 C 202 23, 203 21, 206 21 Z"
+      fill="var(--primary)"
+    />
+    <text x="227" y="34" text-anchor="middle" class="btn-text">Answer</text>
+  </g>
+
+  <!-- Col 1: Client -->
+  <g>
+    <path
+      d="M 21 138 C 44 137, 68 137, 86 139 C 89 139, 90 141, 90 144 L 89 170 C 89 173, 87 176, 84 176 C 62 177, 42 177, 21 175 C 18 175, 16 173, 16 170 L 17 144 C 17 141, 18 138, 21 138 Z"
+      stroke="var(--fg)"
+      stroke-width="1.45"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <text x="53" y="155" text-anchor="middle" class="label">Client</text>
+    <text x="53" y="168" text-anchor="middle" class="sublabel">Stream API</text>
+  </g>
+
+  <!-- Col 2: Guardrails -->
+  <g>
+    <path
+      d="M 137 74 C 166 73, 196 73, 219 75 C 222 75, 224 77, 224 80 L 223 104 C 223 107, 221 110, 218 110 C 192 111, 164 111, 137 109 C 134 109, 132 107, 132 104 L 133 80 C 133 77, 134 74, 137 74 Z"
+      stroke="var(--fg)"
+      stroke-width="1.4"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <text x="178" y="90" text-anchor="middle" class="label">Guardrails</text>
+    <text x="178" y="102" text-anchor="middle" class="sublabel">PII and policy</text>
+  </g>
+
+  <!-- Col 2: AI router (Primary) -->
+  <g>
+    <path
+      d="M 137 136 C 166 134, 196 134, 219 136 C 222 136, 224 138, 224 142 L 223 172 C 223 176, 221 178, 218 178 C 192 179, 164 179, 137 177 C 134 177, 132 175, 132 171 L 133 142 C 133 138, 134 136, 137 136 Z"
+      fill="var(--primary)"
+      fill-opacity="0.06"
+      stroke="var(--primary)"
+      stroke-width="1.65"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path d="M 155 159 C 171 157, 187 158, 201 159" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round" opacity="0.9" />
+    <text x="178" y="153" text-anchor="middle" class="label">AI router</text>
+    <text x="178" y="169" text-anchor="middle" class="sublabel">Rate limit</text>
+  </g>
+
+  <!-- Col 2: Semantic cache -->
+  <g>
+    <path
+      d="M 137 208 C 166 207, 196 207, 219 209 C 222 209, 224 211, 224 214 L 223 238 C 223 241, 221 244, 218 244 C 192 245, 164 245, 137 243 C 134 243, 132 241, 132 238 L 133 214 C 133 211, 134 208, 137 208 Z"
+      stroke="var(--fg)"
+      stroke-width="1.4"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <text x="178" y="224" text-anchor="middle" class="label">Semantic cache</text>
+    <text x="178" y="236" text-anchor="middle" class="sublabel">Vector hit</text>
+  </g>
+
+  <!-- Col 3: Vector DB (Rough cylinder) -->
+  <g>
+    <path d="M 271 72 C 271 66, 365 66, 365 72 C 365 78, 271 78, 271 72 Z" stroke="var(--fg)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 271 72 C 270 82, 270 93, 271 103 C 271 109, 365 109, 365 103 C 366 93, 366 82, 365 72" stroke="var(--fg)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="318" y="91" text-anchor="middle" class="label">Vector DB</text>
+    <text x="318" y="102" text-anchor="middle" class="sublabel">RAG index</text>
+  </g>
+
+  <!-- Col 3: Primary LLM -->
+  <g>
+    <path d="M 289 152 C 307 150, 329 151, 345 152" stroke="var(--accent)" stroke-width="5.5" stroke-linecap="round" opacity="0.85" />
+    <path
+      d="M 275 136 C 305 135, 337 135, 361 137 C 364 137, 366 139, 366 142 L 365 168 C 365 171, 363 174, 360 174 C 333 175, 303 175, 275 173 C 272 173, 270 171, 270 168 L 271 142 C 271 139, 272 136, 275 136 Z"
+      stroke="var(--fg)"
+      stroke-width="1.45"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <text x="318" y="153" text-anchor="middle" class="label">Primary LLM</text>
+    <text x="318" y="166" text-anchor="middle" class="sublabel">Token stream</text>
+  </g>
+
+  <!-- Col 3: Retry queue -->
+  <g>
+    <path
+      d="M 275 208 C 305 207, 337 207, 361 209 C 364 209, 366 211, 366 214 L 365 240 C 365 243, 363 246, 360 246 C 333 247, 303 247, 275 245 C 272 245, 270 243, 270 240 L 271 214 C 271 211, 272 208, 275 208 Z"
+      fill="var(--primary)"
+      fill-opacity="0.04"
+      stroke="var(--primary)"
+      stroke-width="1.45"
+      stroke-dasharray="4 3"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path d="M 279 218 L 279 237 M 284 218 L 284 237" stroke="var(--primary)" stroke-width="1.05" stroke-linecap="round" opacity="0.45" />
+    <text x="322" y="225" text-anchor="middle" class="label">Retry queue</text>
+    <text x="322" y="238" text-anchor="middle" class="sublabel">Async backoff</text>
+  </g>
+
+  <!-- Col 4: Tool runner -->
+  <g>
+    <path
+      d="M 419 136 C 451 135, 485 135, 515 137 C 518 137, 520 139, 520 142 L 519 168 C 519 171, 517 174, 514 174 C 483 175, 450 175, 419 173 C 416 173, 414 171, 414 168 L 415 142 C 415 139, 416 136, 419 136 Z"
+      stroke="var(--fg)"
+      stroke-width="1.4"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <text x="467" y="153" text-anchor="middle" class="label">Tool runner</text>
+    <text x="467" y="166" text-anchor="middle" class="sublabel">Sandboxed APIs</text>
+  </g>
+
+  <!-- Col 4: Fallback LLM -->
+  <g>
+    <path
+      d="M 419 208 C 451 207, 485 207, 515 209 C 518 209, 520 211, 520 214 L 519 240 C 519 243, 517 246, 514 246 C 483 247, 450 247, 419 245 C 416 245, 414 243, 414 240 L 415 214 C 415 211, 416 208, 419 208 Z"
+      stroke="var(--primary)"
+      stroke-width="1.4"
+      stroke-dasharray="4 3"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <text x="467" y="225" text-anchor="middle" class="label">Fallback LLM</text>
+    <text x="467" y="238" text-anchor="middle" class="sublabel">Backup model</text>
+  </g>
+</svg>

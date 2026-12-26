@@ -1,0 +1,373 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" fill="none" role="img" aria-labelledby="tree-title tree-desc">
+  <title id="tree-title">Seasonal botanical tree</title>
+  <desc id="tree-desc">Detailed transparent-background SVG tree with a lush layered canopy of veined green leaves that sway gently in a breeze and transition to autumn yellow over 14 seconds.</desc>
+
+  <style>
+    :root {
+      --bark-dark: #292524;
+      --bark-mid: #44403c;
+      --bark-grain: #78716c;
+    }
+
+    /* Multi-layered organic breeze motion */
+    .canopy-sway {
+      transform-origin: 180px 236px;
+      animation: gentleBreeze 10s ease-in-out infinite alternate;
+    }
+
+    .twig-sway-l {
+      transform-origin: 145px 175px;
+      animation: twigBreezeL 7.2s ease-in-out infinite alternate;
+    }
+
+    .twig-sway-r {
+      transform-origin: 215px 170px;
+      animation: twigBreezeR 8.2s ease-in-out infinite alternate;
+    }
+
+    .crown-sway {
+      transform-origin: 176px 115px;
+      animation: crownBreeze 6.8s ease-in-out infinite alternate;
+    }
+
+    .cluster-rustle-a {
+      transform-origin: center;
+      animation: microRustle 5.4s ease-in-out infinite alternate;
+    }
+
+    .cluster-rustle-b {
+      transform-origin: center;
+      animation: microRustle 6.2s ease-in-out 1.2s infinite alternate-reverse;
+    }
+
+    /* 14-second (>10s) staggered green -> autumn yellow transitions */
+    .leaf-a {
+      fill: #15803d;
+      animation: greenToYellowA 14s ease-in-out infinite alternate;
+    }
+    .leaf-b {
+      fill: #0f766e;
+      animation: greenToYellowB 14s ease-in-out 0.9s infinite alternate;
+    }
+    .leaf-c {
+      fill: #22a052;
+      animation: greenToYellowC 14s ease-in-out 1.8s infinite alternate;
+    }
+    .leaf-d {
+      fill: #166534;
+      animation: greenToYellowD 14s ease-in-out 0.4s infinite alternate;
+    }
+    .leaf-e {
+      fill: #1e8e49;
+      animation: greenToYellowE 14s ease-in-out 2.4s infinite alternate;
+    }
+
+    /* Subtle drifting autumn leaves */
+    .drift-1 { fill: #eab308; opacity: 0; animation: leafDriftA 14s ease-in-out infinite; }
+    .drift-2 { fill: #f59e0b; opacity: 0; animation: leafDriftB 14s ease-in-out 1.2s infinite; }
+    .drift-3 { fill: #fee685; opacity: 0; animation: leafDriftC 14s ease-in-out 2.3s infinite; }
+    .drift-4 { fill: #eab308; opacity: 0; animation: leafDriftD 14s ease-in-out 0.6s infinite; }
+    .drift-5 { fill: #d97706; opacity: 0; animation: leafDriftE 14s ease-in-out 1.9s infinite; }
+
+    @keyframes gentleBreeze {
+      0% { transform: rotate(-0.9deg); }
+      100% { transform: rotate(1.2deg); }
+    }
+
+    @keyframes twigBreezeL {
+      0% { transform: rotate(-1.4deg); }
+      100% { transform: rotate(1.6deg); }
+    }
+
+    @keyframes twigBreezeR {
+      0% { transform: rotate(1.3deg); }
+      100% { transform: rotate(-1.5deg); }
+    }
+
+    @keyframes crownBreeze {
+      0% { transform: rotate(-1.1deg); }
+      100% { transform: rotate(1.3deg); }
+    }
+
+    @keyframes microRustle {
+      0% { transform: translate(0px, 0px) rotate(-0.6deg); }
+      100% { transform: translate(1.2px, -0.8px) rotate(0.8deg); }
+    }
+
+    @keyframes greenToYellowA {
+      0%, 14% { fill: #15803d; }
+      48% { fill: #65a30d; }
+      84%, 100% { fill: #eab308; }
+    }
+
+    @keyframes greenToYellowB {
+      0%, 14% { fill: #0f766e; }
+      48% { fill: #84cc16; }
+      84%, 100% { fill: #facc15; }
+    }
+
+    @keyframes greenToYellowC {
+      0%, 14% { fill: #22a052; }
+      48% { fill: #a3be24; }
+      84%, 100% { fill: #fee685; }
+    }
+
+    @keyframes greenToYellowD {
+      0%, 14% { fill: #166534; }
+      48% { fill: #4d7c0f; }
+      84%, 100% { fill: #d97706; }
+    }
+
+    @keyframes greenToYellowE {
+      0%, 14% { fill: #1e8e49; }
+      48% { fill: #85a919; }
+      84%, 100% { fill: #f59e0b; }
+    }
+
+    @keyframes leafDriftA {
+      0%, 34% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+      44% { opacity: 0.9; }
+      68% { opacity: 0.8; transform: translate(-18px, 65px) rotate(42deg); }
+      88%, 100% { opacity: 0; transform: translate(-30px, 128px) rotate(78deg); }
+    }
+
+    @keyframes leafDriftB {
+      0%, 38% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+      48% { opacity: 0.85; }
+      72% { opacity: 0.75; transform: translate(16px, 58px) rotate(-36deg); }
+      92%, 100% { opacity: 0; transform: translate(26px, 118px) rotate(-68deg); }
+    }
+
+    @keyframes leafDriftC {
+      0%, 42% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+      52% { opacity: 0.85; }
+      76% { opacity: 0.7; transform: translate(-12px, 72px) rotate(28deg); }
+      94%, 100% { opacity: 0; transform: translate(-20px, 134px) rotate(55deg); }
+    }
+
+    @keyframes leafDriftD {
+      0%, 36% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+      46% { opacity: 0.85; }
+      70% { opacity: 0.75; transform: translate(20px, 62px) rotate(-45deg); }
+      90%, 100% { opacity: 0; transform: translate(10px, 124px) rotate(-25deg); }
+    }
+
+    @keyframes leafDriftE {
+      0%, 40% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+      50% { opacity: 0.8; }
+      75% { opacity: 0.7; transform: translate(-8px, 68px) rotate(50deg); }
+      95%, 100% { opacity: 0; transform: translate(6px, 126px) rotate(82deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .canopy-sway,
+      .twig-sway-l,
+      .twig-sway-r,
+      .crown-sway,
+      .cluster-rustle-a,
+      .cluster-rustle-b,
+      .leaf-a,
+      .leaf-b,
+      .leaf-c,
+      .leaf-d,
+      .leaf-e,
+      .drift-1,
+      .drift-2,
+      .drift-3,
+      .drift-4,
+      .drift-5 {
+        animation: none;
+      }
+    }
+  </style>
+
+  <defs>
+    <!-- Detailed veined leaf -->
+    <g id="leaf">
+      <path d="M 0 0 C 5 -5.8, 13 -5.8, 18 0 C 13 5.8, 5 5.8, 0 0 Z" />
+      <path d="M 1.5 0 C 6 -0.4, 11 -0.2, 15.5 0" stroke="#ffffff" stroke-width="0.55" stroke-linecap="round" opacity="0.28" />
+    </g>
+    <g id="leaf-sm">
+      <path d="M 0 0 C 4 -4.2, 10 -4.2, 14 0 C 10 4.2, 4 4.2, 0 0 Z" />
+      <path d="M 1.2 0 L 11.8 0" stroke="#ffffff" stroke-width="0.45" stroke-linecap="round" opacity="0.26" />
+    </g>
+  </defs>
+
+  <!-- Subtle ground contact line -->
+  <path d="M 130 335 C 162 332, 200 332, 232 335" stroke="var(--bark-grain)" stroke-width="1.2" stroke-linecap="round" opacity="0.35" />
+
+  <!-- Detailed tapered trunk, roots, and primary boughs -->
+  <path
+    d="M 146 334 C 162 329, 168 315, 170 290 C 171 260, 170 232, 165 206 C 152 188, 132 175, 110 166 L 114 162 C 137 170, 157 182, 169 198 C 173 175, 174 148, 170 122 L 176 121 C 180 146, 181 172, 180 194 C 193 172, 214 156, 240 146 L 243 151 C 218 162, 199 179, 188 202 C 186 232, 187 264, 190 292 C 193 316, 200 329, 218 334 C 202 332, 190 330, 180 332 C 170 330, 158 332, 146 334 Z"
+    fill="var(--bark-dark)"
+  />
+
+  <!-- Bark texture & root fissures -->
+  <g stroke="var(--bark-grain)" stroke-width="0.9" stroke-linecap="round" opacity="0.45">
+    <path d="M 174 318 C 176 290, 175 262, 174 236" />
+    <path d="M 182 308 C 183 282, 182 256, 181 234" />
+    <path d="M 178 218 C 179 200, 182 182, 186 166" />
+    <path d="M 164 328 C 169 322, 171 312, 172 300" />
+    <path d="M 196 328 C 192 321, 189 311, 188 298" />
+  </g>
+
+  <!-- Animated canopy -->
+  <g class="canopy-sway">
+    <!-- Left boughs & fine twigs -->
+    <g class="twig-sway-l" stroke="var(--bark-mid)" stroke-linecap="round">
+      <path d="M 134 174 C 116 163, 98 155, 76 153" stroke-width="3.2" />
+      <path d="M 106 162 C 92 146, 82 132, 70 120" stroke-width="2" />
+      <path d="M 88 154 C 76 146, 64 142, 54 140" stroke-width="1.4" />
+      <path d="M 148 182 C 130 186, 110 188, 88 184" stroke-width="2.2" />
+      <path d="M 118 185 C 106 192, 94 196, 82 198" stroke-width="1.3" />
+      <path d="M 173 140 C 152 125, 132 112, 108 104" stroke-width="2.8" />
+      <path d="M 144 120 C 134 104, 128 88, 120 74" stroke-width="1.8" />
+      <path d="M 128 112 C 114 102, 102 96, 90 94" stroke-width="1.3" />
+    </g>
+
+    <!-- Crown boughs & fine twigs -->
+    <g class="crown-sway" stroke="var(--bark-mid)" stroke-linecap="round">
+      <path d="M 174 126 C 176 102, 174 80, 168 56" stroke-width="2.6" />
+      <path d="M 175 96 C 190 78, 202 66, 212 52" stroke-width="1.9" />
+      <path d="M 174 86 C 160 74, 148 64, 138 56" stroke-width="1.7" />
+      <path d="M 172 72 C 178 58, 184 48, 190 40" stroke-width="1.3" />
+    </g>
+
+    <!-- Right boughs & fine twigs -->
+    <g class="twig-sway-r" stroke="var(--bark-mid)" stroke-linecap="round">
+      <path d="M 218 160 C 240 148, 262 142, 286 144" stroke-width="3" />
+      <path d="M 248 147 C 262 130, 274 118, 288 110" stroke-width="1.9" />
+      <path d="M 268 144 C 280 138, 292 136, 304 136" stroke-width="1.3" />
+      <path d="M 224 166 C 246 172, 268 176, 292 172" stroke-width="2.1" />
+      <path d="M 258 173 C 272 180, 284 184, 296 186" stroke-width="1.3" />
+      <path d="M 196 178 C 214 150, 230 124, 250 98" stroke-width="2.5" />
+      <path d="M 222 134 C 226 114, 230 96, 234 78" stroke-width="1.7" />
+      <path d="M 236 114 C 248 102, 260 94, 272 90" stroke-width="1.3" />
+    </g>
+
+    <!-- Layer 1: Deep shadow canopy leaves (back layer) -->
+    <g opacity="0.86">
+      <!-- Left lower -->
+      <use href="#leaf" class="leaf-d" transform="translate(58, 144) rotate(-165) scale(1.1)" />
+      <use href="#leaf" class="leaf-b" transform="translate(76, 154) rotate(-145) scale(1.15)" />
+      <use href="#leaf" class="leaf-d" transform="translate(92, 146) rotate(-115) scale(1.05)" />
+      <use href="#leaf" class="leaf-b" transform="translate(88, 178) rotate(170) scale(1.1)" />
+      <use href="#leaf-sm" class="leaf-d" transform="translate(108, 184) rotate(150) scale(1.1)" />
+      <use href="#leaf" class="leaf-b" transform="translate(72, 128) rotate(-130) scale(1.05)" />
+      <use href="#leaf-sm" class="leaf-d" transform="translate(84, 196) rotate(145)" />
+      <use href="#leaf" class="leaf-d" transform="translate(118, 166) rotate(-175)" />
+      <use href="#leaf-sm" class="leaf-b" transform="translate(66, 166) rotate(175)" />
+
+      <!-- Left upper -->
+      <use href="#leaf" class="leaf-d" transform="translate(94, 98) rotate(-160) scale(1.1)" />
+      <use href="#leaf" class="leaf-b" transform="translate(114, 108) rotate(-150) scale(1.15)" />
+      <use href="#leaf" class="leaf-d" transform="translate(124, 82) rotate(-110) scale(1.05)" />
+      <use href="#leaf" class="leaf-b" transform="translate(138, 96) rotate(-75) scale(1.05)" />
+      <use href="#leaf-sm" class="leaf-d" transform="translate(100, 118) rotate(175) scale(1.1)" />
+      <use href="#leaf" class="leaf-b" transform="translate(132, 122) rotate(-145)" />
+      <use href="#leaf-sm" class="leaf-d" transform="translate(110, 76) rotate(-135)" />
+
+      <!-- Crown -->
+      <use href="#leaf" class="leaf-d" transform="translate(168, 66) rotate(-95) scale(1.2)" />
+      <use href="#leaf" class="leaf-b" transform="translate(152, 68) rotate(-135) scale(1.1)" />
+      <use href="#leaf" class="leaf-d" transform="translate(186, 62) rotate(-65) scale(1.1)" />
+      <use href="#leaf" class="leaf-b" transform="translate(204, 62) rotate(-35) scale(1.05)" />
+      <use href="#leaf-sm" class="leaf-d" transform="translate(178, 86) rotate(-105) scale(1.1)" />
+      <use href="#leaf" class="leaf-b" transform="translate(160, 46) rotate(-115)" />
+      <use href="#leaf" class="leaf-d" transform="translate(188, 44) rotate(-60)" />
+      <use href="#leaf-sm" class="leaf-b" transform="translate(140, 58) rotate(-150)" />
+      <use href="#leaf-sm" class="leaf-d" transform="translate(212, 54) rotate(-25)" />
+
+      <!-- Right upper -->
+      <use href="#leaf" class="leaf-d" transform="translate(232, 86) rotate(-75) scale(1.15)" />
+      <use href="#leaf" class="leaf-b" transform="translate(246, 104) rotate(-40) scale(1.1)" />
+      <use href="#leaf" class="leaf-d" transform="translate(222, 112) rotate(-110) scale(1.05)" />
+      <use href="#leaf-sm" class="leaf-b" transform="translate(262, 116) rotate(-20) scale(1.1)" />
+      <use href="#leaf" class="leaf-d" transform="translate(268, 94) rotate(-35)" />
+      <use href="#leaf-sm" class="leaf-b" transform="translate(218, 80) rotate(-95)" />
+
+      <!-- Right lower -->
+      <use href="#leaf" class="leaf-d" transform="translate(278, 142) rotate(-15) scale(1.15)" />
+      <use href="#leaf" class="leaf-b" transform="translate(282, 116) rotate(-45) scale(1.05)" />
+      <use href="#leaf" class="leaf-d" transform="translate(286, 170) rotate(15) scale(1.1)" />
+      <use href="#leaf-sm" class="leaf-b" transform="translate(264, 178) rotate(35) scale(1.1)" />
+      <use href="#leaf" class="leaf-d" transform="translate(298, 138) rotate(-5)" />
+      <use href="#leaf-sm" class="leaf-b" transform="translate(294, 184) rotate(25)" />
+      <use href="#leaf" class="leaf-d" transform="translate(246, 152) rotate(-25)" />
+    </g>
+
+    <!-- Layer 2: Mid-canopy leaves with subtle rustle -->
+    <g class="cluster-rustle-a" opacity="0.95">
+      <!-- Left lower & mid -->
+      <use href="#leaf" class="leaf-e" transform="translate(64, 150) rotate(-165)" />
+      <use href="#leaf" class="leaf-a" transform="translate(82, 138) rotate(-125) scale(0.95)" />
+      <use href="#leaf-sm" class="leaf-e" transform="translate(106, 154) rotate(-95)" />
+      <use href="#leaf" class="leaf-a" transform="translate(80, 172) rotate(160)" />
+      <use href="#leaf-sm" class="leaf-e" transform="translate(116, 174) rotate(135)" />
+      <use href="#leaf" class="leaf-a" transform="translate(68, 120) rotate(-140)" />
+      <use href="#leaf-sm" class="leaf-e" transform="translate(90, 126) rotate(-95)" />
+      <use href="#leaf" class="leaf-a" transform="translate(54, 136) rotate(-175) scale(0.9)" />
+      <use href="#leaf-sm" class="leaf-e" transform="translate(76, 190) rotate(165)" />
+      <use href="#leaf" class="leaf-a" transform="translate(130, 148) rotate(-135) scale(0.9)" />
+      <use href="#leaf-sm" class="leaf-e" transform="translate(104, 134) rotate(-110)" />
+
+      <!-- Left upper -->
+      <use href="#leaf" class="leaf-e" transform="translate(106, 100) rotate(-160)" />
+      <use href="#leaf" class="leaf-a" transform="translate(120, 74) rotate(-118)" />
+      <use href="#leaf-sm" class="leaf-e" transform="translate(136, 82) rotate(-72)" />
+      <use href="#leaf" class="leaf-a" transform="translate(148, 108) rotate(-135)" />
+      <use href="#leaf-sm" class="leaf-e" transform="translate(128, 118) rotate(-165)" />
+      <use href="#leaf" class="leaf-a" transform="translate(88, 92) rotate(-168) scale(0.92)" />
+      <use href="#leaf-sm" class="leaf-e" transform="translate(154, 86) rotate(-95)" />
+
+      <!-- Crown -->
+      <use href="#leaf" class="leaf-e" transform="translate(162, 54) rotate(-108)" />
+      <use href="#leaf" class="leaf-a" transform="translate(178, 52) rotate(-78)" />
+      <use href="#leaf-sm" class="leaf-e" transform="translate(142, 60) rotate(-148)" />
+      <use href="#leaf" class="leaf-a" transform="translate(198, 54) rotate(-42)" />
+      <use href="#leaf-sm" class="leaf-e" transform="translate(170, 78) rotate(-55)" />
+      <use href="#leaf" class="leaf-a" transform="translate(190, 84) rotate(-18)" />
+      <use href="#leaf-sm" class="leaf-e" transform="translate(176, 38) rotate(-90)" />
+      <use href="#leaf" class="leaf-a" transform="translate(152, 86) rotate(-120) scale(0.9)" />
+    </g>
+
+    <!-- Layer 3: Sunlit outer tips with gentle counter-rustle -->
+    <g class="cluster-rustle-b">
+      <!-- Right upper -->
+      <use href="#leaf" class="leaf-c" transform="translate(226, 78) rotate(-82)" />
+      <use href="#leaf" class="leaf-b" transform="translate(242, 92) rotate(-48)" />
+      <use href="#leaf-sm" class="leaf-c" transform="translate(212, 102) rotate(-125)" />
+      <use href="#leaf" class="leaf-b" transform="translate(256, 110) rotate(-18)" />
+      <use href="#leaf-sm" class="leaf-c" transform="translate(238, 124) rotate(-68)" />
+      <use href="#leaf" class="leaf-b" transform="translate(272, 88) rotate(-25) scale(0.9)" />
+      <use href="#leaf-sm" class="leaf-c" transform="translate(248, 74) rotate(-62)" />
+      <use href="#leaf" class="leaf-b" transform="translate(202, 118) rotate(-110) scale(0.9)" />
+
+      <!-- Right lower -->
+      <use href="#leaf" class="leaf-c" transform="translate(274, 134) rotate(-25)" />
+      <use href="#leaf" class="leaf-b" transform="translate(284, 154) rotate(8)" />
+      <use href="#leaf-sm" class="leaf-c" transform="translate(254, 152) rotate(-52)" />
+      <use href="#leaf" class="leaf-b" transform="translate(288, 166) rotate(28)" />
+      <use href="#leaf-sm" class="leaf-c" transform="translate(272, 182) rotate(52)" />
+      <use href="#leaf" class="leaf-b" transform="translate(246, 168) rotate(12)" />
+      <use href="#leaf-sm" class="leaf-c" transform="translate(302, 146) rotate(5)" />
+      <use href="#leaf" class="leaf-b" transform="translate(292, 114) rotate(-32) scale(0.9)" />
+      <use href="#leaf-sm" class="leaf-c" transform="translate(264, 124) rotate(-42)" />
+
+      <!-- Extra sunlit highlights across left & crown -->
+      <use href="#leaf-sm" class="leaf-c" transform="translate(72, 142) rotate(-152)" />
+      <use href="#leaf-sm" class="leaf-c" transform="translate(114, 92) rotate(-135)" />
+      <use href="#leaf-sm" class="leaf-c" transform="translate(168, 44) rotate(-98)" />
+      <use href="#leaf-sm" class="leaf-c" transform="translate(204, 68) rotate(-28)" />
+      <use href="#leaf-sm" class="leaf-c" transform="translate(96, 168) rotate(172)" />
+      <use href="#leaf-sm" class="leaf-c" transform="translate(230, 146) rotate(-48)" />
+    </g>
+  </g>
+
+  <!-- Subtle drifting autumn leaves -->
+  <use href="#leaf-sm" class="drift-1" transform="translate(98, 172) scale(0.85)" />
+  <use href="#leaf-sm" class="drift-2" transform="translate(256, 164) scale(0.82)" />
+  <use href="#leaf-sm" class="drift-3" transform="translate(148, 134) scale(0.78)" />
+  <use href="#leaf-sm" class="drift-4" transform="translate(220, 128) scale(0.82)" />
+  <use href="#leaf-sm" class="drift-5" transform="translate(182, 108) scale(0.76)" />
+</svg>

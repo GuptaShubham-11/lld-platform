@@ -7,7 +7,7 @@ import { Container } from '../core/container';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '../ui/card';
 import { Button } from '../ui/button';
 import { FeedbackPreview } from './feedback-preview';
-import { EditorPreview } from './editor-preview';
+import { AiSolutionPreview, UserSolutionPreview } from './image-preview';
 import { ProblemPreview } from './problem-preview';
 
 const steps = [
@@ -23,10 +23,17 @@ const steps = [
     title: 'Design your solution',
     description:
       'Draft your solution using structured code, quick skeleton outlines, or plain human-language logic directly inside the editor.',
-    preview: 'editor',
+    preview: 'user-solution',
   },
   {
     number: '03',
+    title: 'Questions think deeper',
+    description:
+      'Answer thoughtful follow-up questions that challenge your decisions and help you think deeper about your design.',
+    preview: 'ai-solution',
+  },
+  {
+    number: '04',
     title: 'Get instant feedback',
     description:
       'Receive actionable AI feedback on scalability, rubric scoring, trade-offs, SOLID principles, and design patterns.',
@@ -107,7 +114,12 @@ export function HowItWorks() {
             </CardHeader>
 
             <CardContent className="-m-(--card-spacing)">
-              <div className="relative min-h-72 bg-muted overflow-hidden">
+              <div
+                className={cn(
+                  'relative bg-muted overflow-hidden transition-[min-height] duration-300 motion-reduce:transition-none',
+                  'min-h-136 sm:min-h-72'
+                )}
+              >
                 <AnimatePresence mode="popLayout" custom={direction}>
                   <motion.div
                     key={active}
@@ -117,7 +129,7 @@ export function HowItWorks() {
                     animate="center"
                     exit="exit"
                     transition={reducedMotion ? { duration: 0 } : springTransition}
-                    className="absolute inset-0 p-4 sm:p-8"
+                    className="absolute inset-0 p-4"
                   >
                     <Preview kind={steps[active].preview} />
                   </motion.div>
@@ -260,8 +272,11 @@ function Preview({ kind }: { kind: PreviewKind }) {
     case 'problem':
       return <ProblemPreview />;
 
-    case 'editor':
-      return <EditorPreview />;
+    case 'user-solution':
+      return <UserSolutionPreview />;
+
+    case 'ai-solution':
+      return <AiSolutionPreview />;
 
     case 'feedback':
       return <FeedbackPreview />;

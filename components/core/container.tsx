@@ -16,7 +16,7 @@ function Container<T extends React.ElementType = 'div'>({
   const Comp: React.ElementType = as ?? 'div';
 
   return (
-    <Comp className={cn('mx-auto w-full', className)} {...props}>
+    <Comp className={cn('mx-auto max-w-7xl w-full', className)} {...props}>
       {children}
     </Comp>
   );

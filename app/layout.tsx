@@ -24,15 +24,16 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: 'DesignLoop | Master Low-Level Design with AI',
+    default: 'DesignLoop | Master System Design with AI',
     template: '%s | DesignLoop',
   },
 
   description:
-    'Solve real-world low-level design problems, master design patterns, and get instant feedback from your AI design assistant.',
+    'Solve real-world system design problems, master design patterns, and get instant feedback from your AI design assistant.',
 
   keywords: [
     'Low Level Design',
+    'High Level Design',
     'LLD Interview Prep',
     'LLD Practice',
     'Object-Oriented Design',
@@ -45,18 +46,18 @@ export const metadata: Metadata = {
   applicationName: 'DesignLoop',
 
   openGraph: {
-    title: 'DesignLoop | Master Low-Level Design with AI',
+    title: 'DesignLoop | Master System Design with AI',
     description:
-      'Practice real-world LLD problems, master design patterns, and get instant AI feedback on your designs.',
+      'Practice real-world LLD, HLD problems, master design patterns, and get instant AI feedback on your designs.',
     type: 'website',
     siteName: 'DesignLoop',
   },
 
   twitter: {
     card: 'summary_large_image',
-    title: 'DesignLoop | Master Low-Level Design with AI',
+    title: 'DesignLoop | Master System Design with AI',
     description:
-      'Practice real-world LLD problems and get instant feedback from your AI design assistant.',
+      'Practice real-world system design problems and get instant feedback from your AI design assistant.',
   },
 
   robots: {
@@ -83,7 +84,7 @@ export default function RootLayout({
         'font-figtree-text'
       )}
     >
-      <body className="min-h-full font-figtree-text">
+      <body className="min-h-full font-figtree-text p-4">
         <Provider>{children}</Provider>
       </body>
     </html>

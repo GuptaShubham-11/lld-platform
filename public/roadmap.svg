@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 340" fill="none" role="img" aria-labelledby="roadmap-title roadmap-desc">
+  <title id="roadmap-title">System design roadmap</title>
+  <desc id="roadmap-desc">Monochrome black and white transparent roadmap SVG with an organic curly vertical path and four branches: Design foundations, Data engineering, Scale and reliability, and AI and automation.</desc>
+
+  <style>
+    :root {
+      --ink: #171717;
+      --ink-soft: #525252;
+      --muted: #737373;
+      --line: #d4d4d4;
+    }
+
+    .title {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      fill: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    .sub {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 9.5px;
+      font-weight: 400;
+      fill: var(--muted);
+    }
+
+    .step {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9px;
+      font-weight: 600;
+      fill: var(--ink-soft);
+    }
+
+    .spine-pulse {
+      stroke-dasharray: 16 84;
+      stroke-dashoffset: 100;
+      animation: spineFlow 4.6s linear infinite;
+    }
+
+    .branch-flow {
+      stroke-dasharray: 4 4;
+      animation: branchDash 2.8s linear infinite;
+    }
+
+    .node-halo {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: haloPulse 3.4s ease-in-out infinite;
+    }
+    .halo-1 { animation-delay: 0s; }
+    .halo-2 { animation-delay: 0.85s; }
+    .halo-3 { animation-delay: 1.7s; }
+    .halo-4 { animation-delay: 2.55s; }
+
+    @keyframes spineFlow {
+      from { stroke-dashoffset: 100; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes branchDash {
+      from { stroke-dashoffset: 16; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes haloPulse {
+      0%, 100% { transform: scale(1); opacity: 0.12; }
+      50% { transform: scale(1.85); opacity: 0.32; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .spine-pulse,
+      .branch-flow,
+      .node-halo {
+        animation: none;
+      }
+    }
+  </style>
+
+  <!-- Organic curly vertical roadmap path -->
+  <path
+    d="M 200 18 C 218 52, 178 88, 194 126 C 210 164, 218 198, 196 236 C 174 274, 206 298, 200 324"
+    stroke="var(--line)"
+    stroke-width="1.8"
+    stroke-linecap="round"
+  />
+  <path
+    class="spine-pulse"
+    pathLength="100"
+    d="M 200 18 C 218 52, 178 88, 194 126 C 210 164, 218 198, 196 236 C 174 274, 206 298, 200 324"
+    stroke="var(--ink)"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+
+  <!-- Top & bottom path caps -->
+  <circle cx="200" cy="18" r="2.2" fill="var(--line)" />
+  <circle cx="200" cy="324" r="2.6" fill="var(--ink)" />
+
+  <!-- Branch 1: Top-Left (01 Design foundations) -->
+  <g>
+    <path
+      d="M 193 82 C 174 78, 152 62, 130 54"
+      stroke="var(--ink)"
+      stroke-width="1.45"
+      stroke-linecap="round"
+    />
+    <path
+      d="M 162 69 C 152 61, 145 52, 140 45"
+      stroke="var(--line)"
+      stroke-width="1.1"
+      stroke-linecap="round"
+    />
+    <circle class="node-halo halo-1" cx="193" cy="82" r="4.5" fill="var(--ink)" />
+    <circle cx="193" cy="82" r="2.6" fill="#ffffff" stroke="var(--ink)" stroke-width="1.5" />
+    <circle cx="130" cy="54" r="2" fill="var(--ink)" />
+
+    <text x="122" y="50" text-anchor="end" class="title"><tspan class="step">01 </tspan>Design foundations</text>
+    <text x="122" y="64" text-anchor="end" class="sub">Core patterns &amp; APIs</text>
+  </g>
+
+  <!-- Branch 2: Upper-Mid-Right (02 Data engineering) -->
+  <g>
+    <path
+      d="M 199 140 C 220 136, 242 122, 264 114"
+      stroke="var(--ink)"
+      stroke-width="1.45"
+      stroke-linecap="round"
+    />
+    <path
+      d="M 232 128 C 241 120, 248 111, 253 104"
+      stroke="var(--line)"
+      stroke-width="1.1"
+      stroke-linecap="round"
+    />
+    <circle class="node-halo halo-2" cx="199" cy="140" r="4.5" fill="var(--ink)" />
+    <circle cx="199" cy="140" r="2.6" fill="#ffffff" stroke="var(--ink)" stroke-width="1.5" />
+    <circle cx="264" cy="114" r="2" fill="var(--ink)" />
+
+    <text x="272" y="110" text-anchor="start" class="title"><tspan class="step">02 </tspan>Data engineering</text>
+    <text x="272" y="124" text-anchor="start" class="sub">Storage, streams &amp; cache</text>
+  </g>
+
+  <!-- Branch 3: Lower-Mid-Left (03 Scale & reliability) -->
+  <g>
+    <path
+      d="M 206 208 C 184 204, 156 190, 132 182"
+      stroke="var(--ink)"
+      stroke-width="1.45"
+      stroke-linecap="round"
+    />
+    <path
+      d="M 168 195 C 158 187, 150 178, 145 171"
+      stroke="var(--line)"
+      stroke-width="1.1"
+      stroke-linecap="round"
+    />
+    <circle class="node-halo halo-3" cx="206" cy="208" r="4.5" fill="var(--ink)" />
+    <circle cx="206" cy="208" r="2.6" fill="#ffffff" stroke="var(--ink)" stroke-width="1.5" />
+    <circle cx="132" cy="182" r="2" fill="var(--ink)" />
+
+    <text x="124" y="178" text-anchor="end" class="title"><tspan class="step">03 </tspan>Scale &amp; reliability</text>
+    <text x="124" y="192" text-anchor="end" class="sub">Queues, locks &amp; failover</text>
+  </g>
+
+  <!-- Branch 4: Bottom-Right (04 AI & automation) -->
+  <g>
+    <path
+      class="branch-flow"
+      d="M 191 278 C 214 274, 240 262, 264 254"
+      stroke="var(--ink)"
+      stroke-width="1.55"
+      stroke-linecap="round"
+    />
+    <path
+      d="M 227 267 C 236 259, 243 250, 248 243"
+      stroke="var(--line)"
+      stroke-width="1.1"
+      stroke-linecap="round"
+    />
+    <circle class="node-halo halo-4" cx="191" cy="278" r="4.8" fill="var(--ink)" />
+    <circle cx="191" cy="278" r="2.8" fill="var(--ink)" />
+    <circle cx="264" cy="254" r="2.2" fill="var(--ink)" />
+
+    <text x="272" y="250" text-anchor="start" class="title"><tspan class="step">04 </tspan>AI &amp; automation</text>
+    <text x="272" y="264" text-anchor="start" class="sub">Routing, evals &amp; agents</text>
+  </g>
+</svg>

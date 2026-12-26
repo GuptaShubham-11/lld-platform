@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 204" fill="none" role="img" aria-labelledby="vending-user-title vending-user-desc">
+  <title id="vending-user-title">Vending machine user solution diagram</title>
+  <desc id="vending-user-desc">Compact rough-style vending machine user solution showing user input, coin validator, controller, balance, inventory DB, dispenser, change tray, and item slot.</desc>
+
+  <style>
+    :root {
+      --fg: #171717;
+      --muted: #737373;
+      --primary: #0f766e;
+      --accent: #fee685;
+      --border: #d4d4d4;
+    }
+    .label {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      fill: var(--fg);
+      letter-spacing: -0.01em;
+    }
+    .sublabel {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 8.5px;
+      font-weight: 400;
+      fill: var(--muted);
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 7.5px;
+      font-weight: 500;
+      fill: var(--muted);
+    }
+  </style>
+
+  <!-- Corner registration marks -->
+  <g stroke="var(--border)" stroke-width="0.9" stroke-linecap="round" opacity="0.6">
+    <path d="M 8 10 L 14 10 M 11 7 L 11 13" />
+    <path d="M 526 10 L 532 10 M 529 7 L 529 13" />
+    <path d="M 8 194 L 14 194 M 11 191 L 11 197" />
+    <path d="M 526 194 L 532 194 M 529 191 L 529 197" />
+  </g>
+
+  <!-- Connectors -->
+  <!-- User -> Controller -->
+  <g>
+    <path d="M 92 101 C 106 100, 118 102, 129 101" stroke="var(--fg)" stroke-width="1.4" stroke-linecap="round" />
+    <path d="M 123 98 L 130 101 L 123 104" stroke="var(--fg)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="111" y="93" text-anchor="middle" class="mono">Input</text>
+  </g>
+
+  <!-- Controller <-> Coin validator -->
+  <g>
+    <path d="M 178 78 C 177 70, 179 63, 178 56" stroke="var(--fg)" stroke-width="1.25" stroke-linecap="round" />
+    <path d="M 175 61 L 178 55 L 181 61" stroke="var(--fg)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="199" y="69" text-anchor="middle" class="mono">Coins</text>
+  </g>
+
+  <!-- Controller -> Balance -->
+  <g>
+    <path d="M 178 124 C 177 133, 179 140, 178 148" stroke="var(--fg)" stroke-width="1.25" stroke-linecap="round" />
+    <path d="M 175 143 L 178 149 L 181 143" stroke="var(--fg)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="198" y="139" text-anchor="middle" class="mono">Credit</text>
+  </g>
+
+  <!-- Controller -> Inventory DB -->
+  <g>
+    <path d="M 228 88 C 246 70, 256 46, 269 35" stroke="var(--fg)" stroke-width="1.3" stroke-linecap="round" />
+    <path d="M 264 34 L 270 34 L 267 40" stroke="var(--fg)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="242" y="53" text-anchor="middle" class="mono">Stock</text>
+  </g>
+
+  <!-- Controller -> Dispenser -->
+  <g>
+    <path d="M 228 101 C 242 100, 256 102, 269 101" stroke="var(--fg)" stroke-width="1.4" stroke-linecap="round" />
+    <path d="M 264 98 L 270 101 L 264 104" stroke="var(--fg)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="249" y="94" text-anchor="middle" class="mono">Select</text>
+  </g>
+
+  <!-- Controller -> Change tray -->
+  <g>
+    <path d="M 228 114 C 246 132, 256 154, 269 167" stroke="var(--muted)" stroke-width="1.3" stroke-linecap="round" />
+    <path d="M 264 167 L 270 168 L 268 162" stroke="var(--muted)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="243" y="154" text-anchor="middle" class="mono">Refund</text>
+  </g>
+
+  <!-- Dispenser -> Item slot -->
+  <g>
+    <path d="M 370 101 C 386 100, 400 102, 413 101" stroke="var(--fg)" stroke-width="1.4" stroke-linecap="round" />
+    <path d="M 408 98 L 414 101 L 408 104" stroke="var(--fg)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="392" y="94" text-anchor="middle" class="mono">Drop</text>
+  </g>
+
+  <!-- Col 1: User -->
+  <g>
+    <path
+      d="M 21 82 C 44 81, 68 81, 86 83 C 89 83, 90 85, 90 88 L 89 114 C 89 117, 87 120, 84 120 C 62 121, 42 121, 21 119 C 18 119, 16 117, 16 114 L 17 88 C 17 85, 18 82, 21 82 Z"
+      stroke="var(--fg)"
+      stroke-width="1.45"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <text x="53" y="99" text-anchor="middle" class="label">User</text>
+    <text x="53" y="112" text-anchor="middle" class="sublabel">Coin &amp; select</text>
+  </g>
+
+  <!-- Col 2: Coin validator -->
+  <g>
+    <path
+      d="M 137 18 C 166 17, 198 17, 221 19 C 224 19, 226 21, 226 24 L 225 48 C 225 51, 223 54, 220 54 C 194 55, 164 55, 137 53 C 134 53, 132 51, 132 48 L 133 24 C 133 21, 134 18, 137 18 Z"
+      stroke="var(--fg)"
+      stroke-width="1.4"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <text x="179" y="34" text-anchor="middle" class="label">Coin validator</text>
+    <text x="179" y="46" text-anchor="middle" class="sublabel">Denom check</text>
+  </g>
+
+  <!-- Col 2: Controller (Primary) -->
+  <g>
+    <path
+      d="M 137 80 C 166 78, 198 78, 221 80 C 224 80, 226 82, 226 86 L 225 116 C 225 120, 223 122, 220 122 C 194 123, 164 123, 137 121 C 134 121, 132 119, 132 115 L 133 86 C 133 82, 134 80, 137 80 Z"
+      fill="var(--primary)"
+      fill-opacity="0.06"
+      stroke="var(--primary)"
+      stroke-width="1.65"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path d="M 155 103 C 171 101, 189 102, 203 103" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round" opacity="0.9" />
+    <text x="179" y="97" text-anchor="middle" class="label">Controller</text>
+    <text x="179" y="113" text-anchor="middle" class="sublabel">State machine</text>
+  </g>
+
+  <!-- Col 2: Balance -->
+  <g>
+    <path
+      d="M 137 150 C 166 149, 198 149, 221 151 C 224 151, 226 153, 226 156 L 225 180 C 225 183, 223 186, 220 186 C 194 187, 164 187, 137 185 C 134 185, 132 183, 132 180 L 133 156 C 133 153, 134 150, 137 150 Z"
+      stroke="var(--fg)"
+      stroke-width="1.4"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <text x="179" y="166" text-anchor="middle" class="label">Balance</text>
+    <text x="179" y="178" text-anchor="middle" class="sublabel">User credit</text>
+  </g>
+
+  <!-- Col 3: Inventory DB (Rough cylinder) -->
+  <g>
+    <path d="M 273 18 C 273 12, 367 12, 367 18 C 367 24, 273 24, 273 18 Z" stroke="var(--fg)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 273 18 C 272 28, 272 39, 273 49 C 273 55, 367 55, 367 49 C 368 39, 368 28, 367 18" stroke="var(--fg)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="320" y="37" text-anchor="middle" class="label">Inventory DB</text>
+    <text x="320" y="48" text-anchor="middle" class="sublabel">Stock count</text>
+  </g>
+
+  <!-- Col 3: Dispenser -->
+  <g>
+    <path d="M 291 96 C 309 94, 331 95, 347 96" stroke="var(--accent)" stroke-width="5.5" stroke-linecap="round" opacity="0.85" />
+    <path
+      d="M 277 82 C 307 81, 339 81, 363 83 C 366 83, 368 85, 368 88 L 367 114 C 367 117, 365 120, 362 120 C 335 121, 305 121, 277 119 C 274 119, 272 117, 272 114 L 273 88 C 273 85, 274 82, 277 82 Z"
+      stroke="var(--fg)"
+      stroke-width="1.45"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <text x="320" y="99" text-anchor="middle" class="label">Dispenser</text>
+    <text x="320" y="112" text-anchor="middle" class="sublabel">Release item</text>
+  </g>
+
+  <!-- Col 3: Change tray -->
+  <g>
+    <path
+      d="M 277 150 C 307 149, 339 149, 363 151 C 366 151, 368 153, 368 156 L 367 180 C 367 183, 365 186, 362 186 C 335 187, 305 187, 277 185 C 274 185, 272 183, 272 180 L 273 156 C 273 153, 274 150, 277 150 Z"
+      stroke="var(--fg)"
+      stroke-width="1.4"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <text x="320" y="166" text-anchor="middle" class="label">Change tray</text>
+    <text x="320" y="178" text-anchor="middle" class="sublabel">Return coins</text>
+  </g>
+
+  <!-- Col 4: Item slot -->
+  <g>
+    <path
+      d="M 421 82 C 453 81, 487 81, 517 83 C 520 83, 522 85, 522 88 L 521 114 C 521 117, 519 120, 516 120 C 485 121, 452 121, 421 119 C 418 119, 416 117, 416 114 L 417 88 C 417 85, 418 82, 421 82 Z"
+      stroke="var(--fg)"
+      stroke-width="1.4"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <text x="469" y="99" text-anchor="middle" class="label">Item slot</text>
+    <text x="469" y="112" text-anchor="middle" class="sublabel">Output tray</text>
+  </g>
+</svg>
