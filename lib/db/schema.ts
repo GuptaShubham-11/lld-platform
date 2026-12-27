@@ -3,8 +3,9 @@ import * as p from 'drizzle-orm/pg-core';
 
 export const users = p.pgTable('users', {
   id: p.uuid().defaultRandom().primaryKey(),
-  name: p.varchar({ length: 255 }).notNull(),
-  password: p.varchar({ length: 255 }).notNull(),
+  oAuth: p
+    .json('oAuth')
+    .$type<{ google?: { id?: string; email?: string; name?: string; image?: string } }>(),
 });
 
 export const problems = p.pgTable('problems', {

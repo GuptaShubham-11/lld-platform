@@ -3,8 +3,11 @@ import { OrangeIcon } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { Container } from '../core/container';
 import { Button } from '../ui/button';
+import { useRouter } from 'next/navigation';
 
 export function Hero() {
+  const router = useRouter();
+
   return (
     <section
       id="hero"
@@ -32,7 +35,7 @@ export function Hero() {
         </p>
 
         <div className="flex items-center gap-2 mt-4">
-          <Button className={''}>Get Started</Button>
+          <Button onClick={() => router.push('/auth')}>Get Started</Button>
           <Button variant={'outline'}>Can you solve this?</Button>
         </div>
 
