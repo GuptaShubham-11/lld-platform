@@ -63,8 +63,8 @@ body {
 }
 
 ::selection {
-  background: #0f766e;
-  color: #ffffff;
+  background: #fee685;
+  color: oklch(0.145 0 0);
 }
 
 :root {

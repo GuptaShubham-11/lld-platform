@@ -23,23 +23,18 @@ const difficultyColors: Record<string, string> = {
 
 const estimateTime = (difficulty: string): number => {
   const d = difficulty?.toLowerCase();
-  if (d === 'easy') return 20;
-  if (d === 'hard') return 60;
-  return 45;
+  if (d === 'easy') return 60;
+  if (d === 'hard') return 180;
+  return 120;
 };
 
 function truncateDescription(description: string, maxLen = 160): string {
   if (description.length <= maxLen) return description;
 
-  const sentences = description.split(/(?<=[.!?])\s+/).filter((s) => s.length > 0);
+  const truncated = description.slice(0, maxLen - 1);
+  const lastSpace = truncated.lastIndexOf(' ');
 
-  let snippet = '';
-  for (const sentence of sentences) {
-    if (snippet.length + sentence.length + 1 > maxLen) break;
-    snippet += (snippet ? ' ' : '') + sentence;
-  }
-
-  return snippet || description.slice(0, maxLen) + '…';
+  return truncated.slice(0, lastSpace > 0 ? lastSpace : maxLen - 1) + '…';
 }
 
 export function ProblemCard({ problem, className }: ProblemCardProps) {
@@ -47,29 +42,32 @@ export function ProblemCard({ problem, className }: ProblemCardProps) {
     difficultyColors[problem.difficulty] ?? 'bg-secondary text-secondary-foreground';
 
   return (
-    <Link href={`/problems/${problem.id}`} className="block">
+    <Link href={`/problems/${problem.id}`} className="block relative">
       <article
         className={cn(
-          'group flex h-full flex-col gap-2 rounded-lg border border-border bg-secondary p-4',
+          'group flex h-full flex-col gap-2 rounded-lg border border-border bg-secondary p-4 hover:bg-secondary/60',
           className
         )}
       >
-        <header className="flex items-start justify-between gap-3">
+        <header className="flex items-start justify-between gap-2">
           <h3
             className={cn(
-              'font-space-heading text-base capitalize font-semibold tracking-tight text-foreground sm:text-lg'
+              'font-space-heading text-balance  capitalize font-semibold tracking-tight text-foreground'
             )}
           >
             {problem.title}
           </h3>
         </header>
 
-        <p className={cn('text-sm leading-relaxed text-muted-foreground', 'line-clamp-3')}>
+        <p
+          title={problem.description}
+          className={cn('text-sm leading-relaxed text-muted-foreground', 'line-clamp-4')}
+        >
           {truncateDescription(problem.description)}
         </p>
 
-        <footer className="mt-auto flex items-center gap-2 pt-2">
-          <HugeiconsIcon icon={Timer02Icon} size={16} className="text-muted-foreground" />
+        <footer className="mt-auto flex items-center gap-1 pt-2">
+          <HugeiconsIcon icon={Timer02Icon} size={14} className="text-muted-foreground" />
           <span className="text-xs text-muted-foreground">
             {estimateTime(problem.difficulty)} min
           </span>

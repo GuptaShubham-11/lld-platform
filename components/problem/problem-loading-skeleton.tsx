@@ -1,6 +1,7 @@
 import { HugeiconsIcon } from '@hugeicons/react';
-import { CircleIcon } from '@hugeicons/core-free-icons';
 import { Skeleton } from '../ui/skeleton';
+import { SearchVisualIcon } from '@hugeicons/core-free-icons';
+import { Textarea } from '../ui/textarea';
 
 interface ProblemLoadingSkeletonProps {
   count?: number;
@@ -8,16 +9,36 @@ interface ProblemLoadingSkeletonProps {
 
 export function ProblemLoadingSkeleton({ count = 6 }: ProblemLoadingSkeletonProps) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+      <div className="relative w-full flex items-center justify-center">
+        <HugeiconsIcon
+          icon={SearchVisualIcon}
+          className="absolute left-4 size-6 text-muted-foreground"
+        />
+
+        <Textarea
+          title="Click, Edit and Search Query"
+          defaultValue={'Good Problems On System Design'}
+          rows={2}
+          placeholder="Search Your Query Here"
+          className="
+            bg-transparent
+            font-semibold
+            p-4
+            pl-12
+            text-center
+            text-xl
+            sm:text-2xl
+            md:text-2xl
+            font-space-heading
+            border-none
+            focus-visible:ring-0
+            text-balance
+          "
+        />
+      </div>
       {Array.from({ length: count }).map((_, index) => (
-        <div key={index} className="flex h-56 flex-col p-4 bg-secondary rounded-lg">
-          <Skeleton className="h-8 rounded-lg bg-background" />
-          <Skeleton className="mt-4 h-32 rounded-lg bg-background" />
-          <div className="mt-4 flex items-center justify-between gap-2">
-            <Skeleton className="h-4 w-16 rounded-lg bg-background" />
-            <Skeleton className="h-4 w-16 rounded-lg bg-background" />
-          </div>
-        </div>
+        <Skeleton key={index} className="flex h-52 flex-col p-4 bg-secondary rounded-lg" />
       ))}
     </div>
   );

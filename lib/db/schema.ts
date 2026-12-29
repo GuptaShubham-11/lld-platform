@@ -1,18 +1,29 @@
 import { defineRelations } from 'drizzle-orm';
 import * as p from 'drizzle-orm/pg-core';
 
+export const roleEnums = p.pgEnum('role', ['user', 'admin', 'superAdmin']);
+
 export const users = p.pgTable('users', {
   id: p.uuid().defaultRandom().primaryKey(),
+  role: roleEnums('role').default('user'),
   oAuth: p
     .json('oAuth')
     .$type<{ google?: { id?: string; email?: string; name?: string; image?: string } }>(),
 });
 
+export const difficultyEnums = p.pgEnum('difficulty', ['easy', 'medium', 'hard']);
+
 export const problems = p.pgTable('problems', {
   id: p.uuid().defaultRandom().primaryKey(),
   title: p.varchar({ length: 255 }).notNull(),
   description: p.text().notNull(),
-  difficulty: p.varchar({ length: 50 }).notNull(),
+  requirements: p.json('requirements').$type<string[]>(),
+  questions: p.json('questions').$type<string[]>(),
+  solutionArticleLink: p.text(),
+  explainationVideoLink: p.text(),
+  difficulty: difficultyEnums('difficulty').default('easy').notNull(),
+  createdAt: p.timestamp('created_at').defaultNow().notNull(),
+  updatedAt: p.timestamp('updated_at').defaultNow().notNull(),
 });
 
 export const practiceSessions = p.pgTable(
