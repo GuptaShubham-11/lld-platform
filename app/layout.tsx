@@ -84,7 +84,7 @@ export default function RootLayout({
         'font-figtree-text'
       )}
     >
-      <body className="min-h-full font-figtree-text p-4">
+      <body className="min-h-full font-figtree-text">
         <Provider>{children}</Provider>
       </body>
     </html>

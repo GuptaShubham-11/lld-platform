@@ -8,7 +8,7 @@ export const Navbar = () => {
   const router = useRouter();
 
   return (
-    <header className="flex items-center justify-between gap-4 max-w-7xl mx-auto">
+    <header className="flex items-center justify-between gap-4 max-w-7xl mx-auto p-4">
       <BrandName href={'/'} />
       <div className="flex items-center justify-center gap-2">
         <Button className={'cursor-pointer'} onClick={() => router.push('/auth')}>

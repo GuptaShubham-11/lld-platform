@@ -14,7 +14,6 @@ import { Textarea } from '@/components/ui/textarea';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { SearchVisualIcon } from '@hugeicons/core-free-icons';
 import { axiosInstance } from '@/lib/axios-instance';
-import { AddProblemDialog } from '@/components/problem/add-problem-dialog';
 
 interface ApiProblem {
   id: string;
@@ -80,7 +79,7 @@ function ProblemsContent() {
   const totalPages = data?.pagination?.totalPages ?? 1;
 
   return (
-    <Container className="flex flex-col gap-4 p-4 my-8">
+    <Container className="flex flex-col gap-4 p-4">
       {isLoading ? (
         <ProblemLoadingSkeleton count={PAGE_SIZE} />
       ) : isError ? (

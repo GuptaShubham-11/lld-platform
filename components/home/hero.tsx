@@ -11,7 +11,7 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative border border-t-2 border-l-2 border-border bg-secondary rounded-lg py-12  ml-4 mt-4"
+      className="relative border border-t-2 border-l-2 border-border bg-secondary rounded-lg py-12  ml-4"
     >
       <span className="absolute  top-1/4  -left-2 bg-accent [writing-mode:vertical-rl] rotate-180 px-2 rounded-sm text-sm">
         AI Helps You To Master System Design
